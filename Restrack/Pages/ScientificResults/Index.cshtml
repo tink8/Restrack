@@ -1,0 +1,159 @@
+﻿@page
+@model Restrack.Pages.ScientificResults.IndexModel
+
+@{
+    ViewData["Title"] = "Scientific Results";
+}
+
+<div class="mb-4">
+    <h1 class="mb-1">Scientific Results</h1>
+    <p class="text-muted mb-0">
+        Search, filter and manage stored scientific results.
+    </p>
+</div>
+
+<div class="card shadow-sm mb-4">
+    <div class="card-header bg-white fw-semibold">
+        Search & Filters
+    </div>
+    <div class="card-body">
+        <form method="get" class="row g-3 align-items-end">
+
+            <div class="col-12 col-md-4">
+                <label class="form-label">Title</label>
+                <input class="form-control" name="Title" value="@Model.Title" placeholder="Search by title..." />
+            </div>
+
+            <div class="col-6 col-md-2">
+                <label class="form-label">Year From</label>
+                <input class="form-control" type="number" name="YearFrom" value="@(Model.YearFrom?.ToString() ?? "")" />
+            </div>
+
+            <div class="col-6 col-md-2">
+                <label class="form-label">Year To</label>
+                <input class="form-control" type="number" name="YearTo" value="@(Model.YearTo?.ToString() ?? "")" />
+            </div>
+
+            <div class="col-12 col-md-4">
+                <label class="form-label">Result Type</label>
+                <select class="form-select" name="ResultTypeId" asp-items="Model.ResultTypes">
+                    <option value="">All</option>
+                </select>
+            </div>
+
+            <div class="col-12 col-md-4">
+                <label class="form-label">Author</label>
+                <select class="form-select" name="AuthorId" asp-items="Model.Authors">
+                    <option value="">All</option>
+                </select>
+            </div>
+
+            <div class="col-12 col-md-4">
+                <label class="form-label">Keyword</label>
+                <select class="form-select" name="KeywordId" asp-items="Model.Keywords">
+                    <option value="">All</option>
+                </select>
+            </div>
+
+            <div class="col-12 d-flex gap-2">
+                <button type="submit" class="btn btn-primary">
+                    Apply Filters
+                </button>
+
+                <a class="btn btn-outline-secondary" asp-page="./Index">
+                    Reset
+                </a>
+
+                <a class="btn btn-success ms-auto" asp-page="Create">
+                    + New Result
+                </a>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-header bg-white fw-semibold">
+        Results (@Model.ScientificResult.Count)
+    </div>
+
+    <div class="card-body p-0">
+
+        @if (!Model.ScientificResult.Any())
+        {
+            <div class="p-4 text-muted">
+                No results found with the selected filters.
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-hover mb-0 align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th style="width: 30%;">Title</th>
+                            <th style="width: 8%;">Year</th>
+                            <th style="width: 15%;">Type</th>
+                            <th style="width: 17%;">Publication</th>
+                            <th style="width: 20%;">Authors</th>
+                            <th style="width: 10%;"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.ScientificResult)
+                        {
+                            var authors = item.AuthorWorks
+                            .OrderBy(a => a.AuthorOrder)
+                            .Select(a => a.Author != null
+                            ? $"{a.Author.LastName} {a.Author.FirstName}"
+                            : "")
+                            .Where(x => !string.IsNullOrWhiteSpace(x))
+                            .ToList();
+
+                            <tr>
+                                <td class="fw-semibold">
+                                    <a asp-page="./Details" asp-route-id="@item.Id" class="text-decoration-none">
+                                        @item.Title
+                                    </a>
+                                </td>
+                                <td>@item.Year</td>
+                                <td>@(item.ResultType?.Name ?? "—")</td>
+                                <td>@(item.Publication?.Name ?? "—")</td>
+                                <td>
+                                    @(authors.Count == 0
+                                                                ? "—"
+                                                                : string.Join(", ", authors))
+                        </td>
+                        <td>
+                            <div class="d-flex gap-1 flex-wrap">
+                                <a class="btn btn-sm btn-outline-primary"
+                                   asp-page="./Edit"
+                                   asp-route-id="@item.Id">Edit</a>
+
+                                        <a class="btn btn-sm btn-outline-secondary"
+                                           asp-page="./ManageAuthors"
+                                           asp-route-id="@item.Id">Authors</a>
+
+                                        <a class="btn btn-sm btn-outline-secondary"
+                                           asp-page="./ManageKeywords"
+                                           asp-route-id="@item.Id">Keywords</a>
+
+                                        <a class="btn btn-sm btn-outline-secondary"
+                                           asp-page="./ManageReferences"
+                                           asp-route-id="@item.Id">Refs</a>
+
+                                        <a class="btn btn-sm btn-outline-danger"
+                                           asp-page="./Delete"
+                                           asp-route-id="@item.Id">Delete</a>
+                                    </div>
+                                </td>
+                            </tr>
+                                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+
+    </div>
+</div>

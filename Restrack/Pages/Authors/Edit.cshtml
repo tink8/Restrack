@@ -1,0 +1,66 @@
+﻿@page
+@model Restrack.Pages.Authors.EditModel
+
+@{
+    ViewData["Title"] = "Edit Author";
+}
+
+<div class="mb-4">
+    <h1 class="mb-1">Edit Author</h1>
+    <p class="text-muted mb-0">Update author profile and contact details.</p>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <div class="fw-semibold">Author Form</div>
+        <a class="btn btn-sm btn-outline-secondary" asp-page="./Index">Back</a>
+    </div>
+
+    <div class="card-body">
+        <form method="post" class="row g-3">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Author.Id" />
+
+            <div class="col-12 col-md-6">
+                <label asp-for="Author.FirstName" class="form-label"></label>
+                <input asp-for="Author.FirstName" class="form-control" />
+                <span asp-validation-for="Author.FirstName" class="text-danger"></span>
+            </div>
+
+            <div class="col-12 col-md-6">
+                <label asp-for="Author.LastName" class="form-label"></label>
+                <input asp-for="Author.LastName" class="form-control" />
+                <span asp-validation-for="Author.LastName" class="text-danger"></span>
+            </div>
+
+            <div class="col-12">
+                <label asp-for="Author.Email" class="form-label"></label>
+                <input asp-for="Author.Email" class="form-control" />
+                <span asp-validation-for="Author.Email" class="text-danger"></span>
+            </div>
+
+            <div class="col-12 col-md-6">
+                <label asp-for="Author.Orcid" class="form-label"></label>
+                <input asp-for="Author.Orcid" class="form-control" />
+                <span asp-validation-for="Author.Orcid" class="text-danger"></span>
+            </div>
+
+            <div class="col-12 col-md-6">
+                <label asp-for="Author.Affiliation" class="form-label"></label>
+                <input asp-for="Author.Affiliation" class="form-control" />
+                <span asp-validation-for="Author.Affiliation" class="text-danger"></span>
+            </div>
+
+            <div class="col-12 d-flex gap-2 mt-2">
+                <button type="submit" class="btn btn-primary">Save</button>
+                <a class="btn btn-outline-secondary" asp-page="./Index">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

@@ -1,0 +1,56 @@
+﻿@page
+@model Restrack.Pages.ResultReferences.DetailsModel
+
+@{
+    ViewData["Title"] = "Reference Details";
+}
+
+<div class="mb-4">
+    <h1 class="mb-1">Reference Details</h1>
+    <p class="text-muted mb-0">View bibliography entry information.</p>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <div class="fw-semibold">@Model.ResultReference.Title</div>
+        <div class="d-flex gap-2">
+            <a class="btn btn-sm btn-outline-primary" asp-page="./Edit" asp-route-id="@Model.ResultReference.Id">Edit</a>
+            <a class="btn btn-sm btn-outline-secondary" asp-page="./Index">Back</a>
+        </div>
+    </div>
+
+    <div class="card-body">
+        <div class="row g-3">
+            <div class="col-12 col-md-4">
+                <div class="border rounded p-3 h-100">
+                    <div class="text-muted small">Year</div>
+                    <div class="fw-semibold">@(@Model.ResultReference.Year?.ToString() ?? "—")</div>
+
+                    <div class="mt-3 text-muted small">Type</div>
+                    <div class="fw-semibold">@(string.IsNullOrWhiteSpace(Model.ResultReference.Type) ? "—" : Model.ResultReference.Type)</div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-8">
+                <div class="border rounded p-3 h-100">
+                    <div class="text-muted small">DOI</div>
+                    <div class="fw-semibold">@(string.IsNullOrWhiteSpace(Model.ResultReference.Doi) ? "—" : Model.ResultReference.Doi)</div>
+
+                    <div class="mt-3 text-muted small">URL</div>
+                    <div class="fw-semibold">
+                        @if (!string.IsNullOrWhiteSpace(Model.ResultReference.Url))
+                        {
+                            <a href="@Model.ResultReference.Url" target="_blank" class="text-decoration-none">
+                                @Model.ResultReference.Url
+                            </a>
+                        }
+                        else
+                        {
+                            <span>—</span>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

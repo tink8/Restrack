@@ -1,0 +1,66 @@
+﻿@page
+@model Restrack.Pages.ResultReferences.EditModel
+
+@{
+    ViewData["Title"] = "Edit Reference";
+}
+
+<div class="mb-4">
+    <h1 class="mb-1">Edit Reference</h1>
+    <p class="text-muted mb-0">Update bibliography entry details.</p>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <div class="fw-semibold">Reference Form</div>
+        <a class="btn btn-sm btn-outline-secondary" asp-page="./Index">Back</a>
+    </div>
+
+    <div class="card-body">
+        <form method="post" class="row g-3">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="ResultReference.Id" />
+
+            <div class="col-12">
+                <label asp-for="ResultReference.Title" class="form-label"></label>
+                <input asp-for="ResultReference.Title" class="form-control" />
+                <span asp-validation-for="ResultReference.Title" class="text-danger"></span>
+            </div>
+
+            <div class="col-12 col-md-3">
+                <label asp-for="ResultReference.Year" class="form-label"></label>
+                <input asp-for="ResultReference.Year" class="form-control" type="number" />
+                <span asp-validation-for="ResultReference.Year" class="text-danger"></span>
+            </div>
+
+            <div class="col-12 col-md-9">
+                <label asp-for="ResultReference.Doi" class="form-label"></label>
+                <input asp-for="ResultReference.Doi" class="form-control" />
+                <span asp-validation-for="ResultReference.Doi" class="text-danger"></span>
+            </div>
+
+            <div class="col-12 col-md-8">
+                <label asp-for="ResultReference.Url" class="form-label"></label>
+                <input asp-for="ResultReference.Url" class="form-control" />
+                <span asp-validation-for="ResultReference.Url" class="text-danger"></span>
+            </div>
+
+            <div class="col-12 col-md-4">
+                <label asp-for="ResultReference.Type" class="form-label"></label>
+                <input asp-for="ResultReference.Type" class="form-control" />
+                <span asp-validation-for="ResultReference.Type" class="text-danger"></span>
+            </div>
+
+            <div class="col-12 d-flex gap-2 mt-2">
+                <button type="submit" class="btn btn-primary">Save</button>
+                <a class="btn btn-outline-secondary" asp-page="./Index">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

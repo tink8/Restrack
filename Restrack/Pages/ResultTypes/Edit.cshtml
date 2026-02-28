@@ -1,0 +1,42 @@
+﻿@page
+@model Restrack.Pages.ResultTypes.EditModel
+
+@{
+    ViewData["Title"] = "Edit Result Type";
+}
+
+<div class="mb-4">
+    <h1 class="mb-1">Edit Result Type</h1>
+    <p class="text-muted mb-0">Update category name.</p>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <div class="fw-semibold">Type Form</div>
+        <a class="btn btn-sm btn-outline-secondary" asp-page="./Index">Back</a>
+    </div>
+
+    <div class="card-body">
+        <form method="post" class="row g-3">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="ResultType.Id" />
+
+            <div class="col-12">
+                <label asp-for="ResultType.Name" class="form-label"></label>
+                <input asp-for="ResultType.Name" class="form-control" />
+                <span asp-validation-for="ResultType.Name" class="text-danger"></span>
+            </div>
+
+            <div class="col-12 d-flex gap-2 mt-2">
+                <button type="submit" class="btn btn-primary">Save</button>
+                <a class="btn btn-outline-secondary" asp-page="./Index">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

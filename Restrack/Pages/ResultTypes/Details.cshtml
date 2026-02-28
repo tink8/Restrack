@@ -1,0 +1,26 @@
+﻿@page
+@model Restrack.Pages.ResultTypes.DetailsModel
+
+@{
+    ViewData["Title"] = "Result Type Details";
+}
+
+<div class="mb-4">
+    <h1 class="mb-1">Result Type Details</h1>
+    <p class="text-muted mb-0">View category information.</p>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <div class="fw-semibold">@Model.ResultType.Name</div>
+        <div class="d-flex gap-2">
+            <a class="btn btn-sm btn-outline-primary" asp-page="./Edit" asp-route-id="@Model.ResultType.Id">Edit</a>
+            <a class="btn btn-sm btn-outline-secondary" asp-page="./Index">Back</a>
+        </div>
+    </div>
+
+    <div class="card-body">
+        <div class="text-muted small">Type Name</div>
+        <div class="fw-semibold fs-5">@Model.ResultType.Name</div>
+    </div>
+</div>

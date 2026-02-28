@@ -1,0 +1,53 @@
+﻿@page "{id:int}"
+@model Restrack.Pages.ScientificResults.ManageReferencesModel
+
+@{
+    ViewData["Title"] = "Manage References";
+}
+
+<h1>Manage References</h1>
+
+<h4>Scientific Result: @Model.ScientificResultTitle</h4>
+<hr />
+
+<form method="post">
+    <input type="hidden" asp-for="ScientificResultId" />
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Select</th>
+                <th>Title</th>
+                <th>Year</th>
+                <th>Type</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (int i = 0; i < Model.References.Count; i++)
+            {
+                <tr>
+                    <td>
+                        <input asp-for="References[i].IsSelected" />
+                    </td>
+                    <td>
+                        @Model.References[i].Title
+                    </td>
+                    <td>
+                        @Model.References[i].Year
+                    </td>
+                    <td>
+                        @Model.References[i].Type
+                    </td>
+                </tr>
+
+                <input type="hidden" asp-for="References[i].ReferenceId" />
+                <input type="hidden" asp-for="References[i].Title" />
+                <input type="hidden" asp-for="References[i].Year" />
+                <input type="hidden" asp-for="References[i].Type" />
+            }
+        </tbody>
+    </table>
+
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a asp-page="./Index" class="btn btn-secondary">Back</a>
+</form>

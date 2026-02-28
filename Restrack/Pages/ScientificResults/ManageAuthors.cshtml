@@ -1,0 +1,50 @@
+﻿@page "{id:int}"
+@model Restrack.Pages.ScientificResults.ManageAuthorsModel
+
+@{
+    ViewData["Title"] = "Manage Authors";
+}
+
+<h1>Manage Authors</h1>
+
+<h4>Scientific Result: @Model.ScientificResultTitle</h4>
+<hr />
+
+<form method="post">
+    <input type="hidden" asp-for="ScientificResultId" />
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Select</th>
+                <th>Author</th>
+                <th>Order</th>
+                <th>Role</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (int i = 0; i < Model.Authors.Count; i++)
+            {
+                <tr>
+                    <td>
+                        <input asp-for="Authors[i].IsSelected" />
+                    </td>
+                    <td>
+                        @Model.Authors[i].DisplayName
+                    </td>
+                    <td style="max-width:120px;">
+                        <input asp-for="Authors[i].AuthorOrder" class="form-control" />
+                    </td>
+                    <td>
+                        <input asp-for="Authors[i].Role" class="form-control" />
+                    </td>
+                </tr>
+                <input type="hidden" asp-for="Authors[i].AuthorId" />
+                <input type="hidden" asp-for="Authors[i].DisplayName" />
+            }
+        </tbody>
+    </table>
+
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a asp-page="./Index" class="btn btn-secondary">Back</a>
+</form>

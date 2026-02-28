@@ -1,0 +1,60 @@
+﻿@page
+@model Restrack.Pages.ScientificResults.EditModel
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>ScientificResult</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="ScientificResult.Id" />
+            <div class="form-group">
+                <label asp-for="ScientificResult.Title" class="control-label"></label>
+                <input asp-for="ScientificResult.Title" class="form-control" />
+                <span asp-validation-for="ScientificResult.Title" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ScientificResult.Year" class="control-label"></label>
+                <input asp-for="ScientificResult.Year" class="form-control" />
+                <span asp-validation-for="ScientificResult.Year" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ScientificResult.Doi" class="control-label"></label>
+                <input asp-for="ScientificResult.Doi" class="form-control" />
+                <span asp-validation-for="ScientificResult.Doi" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ScientificResult.Summary" class="control-label"></label>
+                <input asp-for="ScientificResult.Summary" class="form-control" />
+                <span asp-validation-for="ScientificResult.Summary" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ScientificResult.ResultTypeId" class="control-label"></label>
+                <select asp-for="ScientificResult.ResultTypeId" class="form-control" asp-items="ViewBag.ResultTypeId" ></select>
+                <span asp-validation-for="ScientificResult.ResultTypeId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ScientificResult.PublicationId" class="control-label"></label>
+                <select asp-for="ScientificResult.PublicationId" class="form-control" asp-items="ViewBag.PublicationId" ></select>
+                <span asp-validation-for="ScientificResult.PublicationId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-page="./Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

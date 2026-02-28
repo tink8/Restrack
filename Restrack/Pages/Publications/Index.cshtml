@@ -1,0 +1,62 @@
+﻿@page
+@model Restrack.Pages.Publications.IndexModel
+
+@{
+    ViewData["Title"] = "Publications";
+}
+
+<div class="mb-4">
+    <h1 class="mb-1">Publications</h1>
+    <p class="text-muted mb-0">Manage journals, conferences and other publication sources.</p>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <div class="fw-semibold">List (@Model.Publication.Count)</div>
+        <a class="btn btn-success btn-sm" asp-page="Create">+ New Publication</a>
+    </div>
+
+    <div class="card-body p-0">
+        @if (!Model.Publication.Any())
+        {
+            <div class="p-4 text-muted">
+                No publications yet. Click <a asp-page="Create">Create</a> to add one.
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-hover mb-0 align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th style="width:45%;">Name</th>
+                            <th style="width:20%;">Type</th>
+                            <th style="width:20%;">ISSN/ISBN</th>
+                            <th style="width:15%;"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.Publication)
+                        {
+                            <tr>
+                                <td class="fw-semibold">
+                                    <a asp-page="./Details" asp-route-id="@item.Id" class="text-decoration-none">
+                                        @item.Name
+                                    </a>
+                                </td>
+                                <td>@(string.IsNullOrWhiteSpace(item.PublicationType) ? "—" : item.PublicationType)</td>
+                                <td>@(string.IsNullOrWhiteSpace(item.IssnIsbn) ? "—" : item.IssnIsbn)</td>
+                                <td>
+                                    <div class="d-flex gap-1 flex-wrap">
+                                        <a class="btn btn-sm btn-outline-primary" asp-page="./Edit" asp-route-id="@item.Id">Edit</a>
+                                        <a class="btn btn-sm btn-outline-danger" asp-page="./Delete" asp-route-id="@item.Id">Delete</a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>
